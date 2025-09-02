@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: wb-assistant-web
+    env: docker
+    dockerfilePath: app/Dockerfile
+    autoDeploy: true
+    plan: starter
+    ports:
+      - 10000
+
+  - type: worker
+    name: wb-assistant-worker
+    env: docker
+    dockerfilePath: app/Dockerfile
+    startCommand: celery -A app.tasks.celery worker --loglevel=info
+    autoDeploy: true
+    plan: starter
+
+databases:
+  - name: wb-assistant-db
+    databaseName: wb_assistant
+    plan: starter
+
+kvinstances:
+  - name: wb-assistant-redis
+    plan: starter
